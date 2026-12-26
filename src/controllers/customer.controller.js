@@ -17,6 +17,7 @@ export const createCustomer = async (req, res) => {
     phone,
     address,
     notes,
+    
   });
 
   return sendSuccess(res, 201, "Customer created successfully", customer);

@@ -2,6 +2,7 @@ import express from "express";
 import {
   createSale,
   getAllSales,
+  getDueSales,
   getSaleById,
   updateSale,
   deleteSale,
@@ -136,6 +137,87 @@ router
   .route("/")
   .post(validate(createSaleSchema), createSale)
   .get(validate(listSalesQuerySchema, "query"), getAllSales);
+
+/**
+ * @openapi
+ * /api/sales/due:
+ *   get:
+ *     tags:
+ *       - Sales
+ *     summary: Get all due (unpaid) sales
+ *     description: >
+ *       Returns a paginated list of sales where payment.paymentMethod is "due",
+ *       with populated customer details. Supports the same search, customer,
+ *       date range, sorting, and pagination query parameters as GET /api/sales.
+ *     parameters:
+ *       - in: query
+ *         name: search
+ *         required: false
+ *         description: Search by customer name or phone (case-insensitive)
+ *         schema:
+ *           type: string
+ *           example: Ravi
+ *       - in: query
+ *         name: customer
+ *         required: false
+ *         description: Filter by Customer ObjectId
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: startDate
+ *         required: false
+ *         description: Filter due sales on or after this date (ISO date, e.g. 2026-12-01)
+ *         schema:
+ *           type: string
+ *           format: date
+ *       - in: query
+ *         name: endDate
+ *         required: false
+ *         description: Filter due sales on or before this date (ISO date, e.g. 2026-12-31)
+ *         schema:
+ *           type: string
+ *           format: date
+ *       - in: query
+ *         name: page
+ *         required: false
+ *         description: Page number (starts from 1)
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         description: Records per page (max 100)
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           maximum: 100
+ *           default: 10
+ *       - in: query
+ *         name: sortOrder
+ *         required: false
+ *         description: Sort by saleDate
+ *         schema:
+ *           type: string
+ *           enum: [asc, desc]
+ *           default: desc
+ *     responses:
+ *       200:
+ *         description: Paginated list of due sales with populated customer details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SaleListResponse'
+ *       400:
+ *         description: Invalid query parameters
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ValidationErrorResponse'
+ */
+// Must stay before "/:id" so Express doesn't treat "due" as a sale ObjectId
+router.get("/due", validate(listSalesQuerySchema, "query"), getDueSales);
 
 /**
  * @openapi

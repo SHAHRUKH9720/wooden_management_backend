@@ -148,6 +148,17 @@ export const getAllSales = async (req, res) => {
   });
 };
 
+// @desc    Get all due (unpaid) sales (search, filter, sort, pagination)
+// @route   GET /api/sales/due
+export const getDueSales = async (req, res) => {
+  req.validatedQuery = {
+    ...req.validatedQuery,
+    paymentMethod: "due",
+  };
+
+  return getAllSales(req, res);
+};
+
 // @desc    Get single sale by ID
 // @route   GET /api/sales/:id
 export const getSaleById = async (req, res) => {

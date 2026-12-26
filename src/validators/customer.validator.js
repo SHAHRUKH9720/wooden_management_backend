@@ -17,11 +17,9 @@ export const createCustomerSchema = Joi.object({
     "string.max": "Customer name cannot exceed 100 characters",
     "any.required": "Customer name is required",
   }),
-  phone: Joi.string().trim().pattern(phonePattern).required().messages({
+  phone: Joi.string().trim().allow("").pattern(phonePattern).messages({
     "string.base": "Phone number must be a string",
-    "string.empty": "Phone number is required",
     "string.pattern.base": "Please provide a valid phone number",
-    "any.required": "Phone number is required",
   }),
   address: Joi.string().trim().allow("").max(300).messages({
     "string.base": "Address must be a string",
@@ -39,9 +37,8 @@ export const updateCustomerSchema = Joi.object({
     "string.empty": "Customer name cannot be empty",
     "string.max": "Customer name cannot exceed 100 characters",
   }),
-  phone: Joi.string().trim().pattern(phonePattern).messages({
+  phone: Joi.string().trim().allow("").pattern(phonePattern).messages({
     "string.base": "Phone number must be a string",
-    "string.empty": "Phone number cannot be empty",
     "string.pattern.base": "Please provide a valid phone number",
   }),
   address: Joi.string().trim().allow("").max(300).messages({

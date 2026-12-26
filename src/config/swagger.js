@@ -71,7 +71,7 @@ const options = {
         },
         CreateCustomerRequest: {
           type: "object",
-          required: ["name", "phone"],
+          required: ["name"],
           properties: {
             name: {
               type: "string",
